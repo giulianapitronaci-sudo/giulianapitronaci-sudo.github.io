@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giuliana Pitronaci</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, editorial, feminine; airy like her Pinterest board
+   IDEA her life as a pin board: rounded picture cards dealt in a fan, a mosaic of skills turning like a ceramics studio
+   PICTURE a fan of illustrated cards (DNA, sea, mosaic, arched window, flower, lanterns, dusk) that breathes with the pointer
+   COLOUR ivory #f4f2ed ground, ink #1c1c1a, sage #5f7a5c, dusty blue #8fa9c2, blush #e7b7c2, dusk lavender to peach
+   TYPE Instrument Serif for display and quotes, Inter Tight for text and the giant word
+   LAYOUT centred serif name over the card fan; spiral of tiles over a giant word; masonry board of pins; dusk sky footer */
+:root{color-scheme:light;--bg:#f4f2ed;--card:#fbfaf7;--ink:#1c1c1a;--soft:#6d6b66;--line:#e3dfd6;--sage:#5f7a5c;--blue:#8fa9c2;--blush:#e7b7c2;--peach:#f3c7b1;--lav:#b9b6d8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+nav .mk{font-family:"Instrument Serif",serif;font-size:24px;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+nav .links a{text-decoration:none;color:var(--soft);padding:6px 0}
+nav .links a:hover{color:var(--ink)}
+.lang{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.lang button{font:inherit;font-size:14px;font-weight:600;min-height:38px;min-width:46px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--soft);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero{position:relative;margin:0 max(2vw,10px);border-radius:28px;background:#efece5;overflow:hidden;min-height:min(92svh,900px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(48px,8vw,96px) 16px 0}
+.kick{font-size:15px;color:var(--soft);margin:0 0 14px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px}
+.wv{width:30px;height:10px;display:block}
+h1{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(56px,10vw,148px);line-height:.95;letter-spacing:-.02em}
+.clear{margin:20px 0 0;font-size:clamp(17px,1.6vw,20px);font-weight:500;max-width:40ch;text-wrap:balance}
+.rot{position:relative;height:2.6em;margin-top:10px;width:min(900px,100%);font-size:clamp(22px,3vw,38px);line-height:1.2;color:#3d3c38}
+.rot p{position:absolute;inset:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:0 .28em}
+.rot .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity .7s,filter .7s,transform .7s}
+.rot p.on .w{opacity:1;filter:none;transform:none}
+.rot .w.mute{color:#a29f97}
+.chip{display:inline-block;width:1.5em;height:1.05em;border-radius:.28em;overflow:hidden;vertical-align:-.12em;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.chip svg{width:100%;height:100%;display:block}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;position:relative;z-index:3}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:500;background:var(--card);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px rgba(0,0,0,.25)}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.fan{position:relative;flex:1;width:100%;min-height:clamp(250px,34vw,400px);margin-top:20px}
+.fc{position:absolute;left:50%;bottom:0;width:clamp(108px,13vw,188px);aspect-ratio:3/4;margin-left:calc(clamp(108px,13vw,188px)/-2);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(40,35,30,.45);transform-origin:50% 100%;cursor:pointer}
+.fc svg,.tile svg{shape-rendering:geometricPrecision}
+.fc svg{width:100%;height:100%;display:block}
+.fc span{position:absolute;left:10px;right:10px;bottom:10px;font-size:13px;line-height:1.25;color:#fff;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.35);opacity:0;transition:opacity .3s}
+.fc:hover span,.fc:focus-visible span{opacity:1}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.intro blockquote{margin-bottom:-.12em}
+.me{display:grid;justify-items:start;gap:14px}
+.portrait{width:min(340px,74%);height:auto;display:block;overflow:visible;justify-self:center}
+.portrait.wait path{stroke-dasharray:1;stroke-dashoffset:1}
+.portrait.wait .dots{opacity:0}
+.portrait.go path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t) ease-in-out var(--d) forwards}
+.portrait.go .dots{animation:fade .8s ease 3.1s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+
+.intro blockquote{margin:0;font-family:"Instrument Serif",serif;font-size:clamp(40px,5.4vw,72px);line-height:1.02;letter-spacing:-.01em}
+.intro blockquote mark{background:linear-gradient(transparent 55%,#cfe1c4 55%);color:inherit;padding:0 .08em}
+.intro p{margin:0 0 14px;font-size:clamp(17px,1.5vw,19px);color:#3d3c38;max-width:58ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
+.facts b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;line-height:1.1}
+.studio{position:relative;background:#fff;margin:0 max(2vw,10px);border-radius:28px;overflow:hidden;padding:clamp(40px,6vw,72px) max(4vw,16px) 0}
+.studio .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:end;position:relative;z-index:2}
+.studio h2,.board-hd h2{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(36px,4.6vw,56px);line-height:1.02}
+.studio .hd p,.board-hd p{margin:0;color:var(--soft);max-width:44ch}
+.rings{position:relative;height:clamp(340px,52vw,560px);margin-top:10px}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin var(--d) linear infinite;animation-direction:var(--dir,normal)}
+.rings:hover .ring{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tile{position:absolute;left:0;top:0;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:10px;overflow:hidden;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.tile svg{width:100%;height:100%;display:block}
+.giant{position:relative;z-index:1;margin:-0.18em 0 -.2em;font-weight:600;font-size:clamp(86px,19vw,290px);line-height:.85;letter-spacing:-.055em;text-align:center}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:28px 40px;position:relative;z-index:2;background:#fff}
+.skills h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.skills h3 i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.skills ul{margin:0;padding:0;list-style:none;color:#4a4944;font-size:15px}
+.skills li{padding:5px 0;border-top:1px solid #eeeae3}
+.board-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:32px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.col{display:grid;gap:18px}
+.col-hd{padding:4px 4px 6px;border-bottom:1px solid var(--line)}
+.col-hd h3{margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:9px}
+.col-hd h3 i{width:11px;height:11px;border-radius:4px;background:var(--c)}
+.col-hd p{margin:2px 0 0;font-family:"Instrument Serif",serif;font-size:22px;line-height:1.2;color:#3d3c38}
+.pin .img img{width:100%;height:100%;object-fit:cover;display:block}
+.ia{background:#e9ede4;margin:0 max(2vw,10px);border-radius:28px}
+.ia-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:36px}
+.ia-hd h2{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,5.4vw,68px);line-height:1}
+.ia-hd h2 i{color:var(--sage)}
+.ia-hd p{margin:0;color:#3d3c38;max-width:52ch}
+.flows{display:grid;gap:16px}
+.flow{background:var(--card);border-radius:22px;padding:22px 24px 26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:18px 32px;align-items:center}
+.flow h3{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.05}
+.flow .where{font-size:14px;color:var(--soft)}
+.flow .out{margin:8px 0 0;font-size:15px;color:#3d3c38}
+.steps{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.steps::before{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:repeating-linear-gradient(90deg,#c8d3c2 0 6px,transparent 6px 12px)}
+.steps .dot{position:absolute;top:50%;left:6%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent);animation:go 5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes go{0%{left:6%}100%{left:94%}}
+.step{position:relative;z-index:1;background:#f4f2ed;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.3;text-align:center}
+.step b{display:block;font-weight:600;font-size:15px}
+.step:last-child{background:var(--c);border-color:var(--c);color:#fff}
+.pin{margin:0;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pin:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 24px 40px -24px rgba(40,35,30,.4)}
+.pin .img{aspect-ratio:var(--ar,4/3)}
+.pin .img svg{width:100%;height:100%;display:block}
+.pin .tx{padding:20px 22px 22px}
+.pin .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px;color:var(--soft)}
+.pin h3{margin:6px 0 10px;font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.05}
+.pin ul{margin:0;padding-left:18px;font-size:15px;color:#3d3c38}
+.pin li{margin:6px 0}
+.pin.quote{background:#efece5;border:0;padding:30px 26px}
+.pin.quote p{margin:0;font-family:"Instrument Serif",serif;font-size:32px;line-height:1.15}
+.pin.quote mark{background:#cfe1c4;color:inherit;padding:0 .1em}
+.pin.big{position:relative;color:#fff;border:0}
+.pin.big .over{position:absolute;inset:auto 0 0 0;padding:22px}
+.pin.big b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(56px,6vw,84px);line-height:.95}
+.pin.big .img{aspect-ratio:3/4}
+.pin.note{background:transparent;border:0;padding:12px 6px}
+.note-in{position:relative;background:#d98a9c;color:#fff7f2;border-radius:6px;padding:28px 24px 24px;transform:rotate(-2deg);box-shadow:0 12px 24px -14px rgba(0,0,0,.4)}
+.note-in::before,.note-in::after{content:"";position:absolute;width:64px;height:22px;background:rgba(240,180,190,.75);top:-10px;left:18px;transform:rotate(-8deg)}
+.note-in::after{left:auto;right:18px;transform:rotate(9deg)}
+.note-in small{font-size:14px;text-decoration:underline}
+.note-in p{margin:8px 0 0;font-family:"Instrument Serif",serif;font-size:27px;line-height:1.15}
+.dusk{position:relative;margin:0 max(2vw,10px) max(2vw,10px);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#5d7594 0%,#8f9fbf 45%,#c9b6cf 75%,#f1c3ad 100%);color:#fff}
+.dusk .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.dusk h2{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(52px,8vw,112px);line-height:.95}
+.dusk h2 i{color:#ffe2c9}
+.cl{display:grid;gap:8px}
+.cl a,.cl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);text-decoration:none;transition:background .25s}
+.cl a:hover{background:rgba(255,255,255,.3)}
+.cl span:last-child{opacity:.85;overflow-wrap:anywhere}
+.cl .mailrow{align-items:center}
+.cl .mr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;opacity:1!important}
+.cl .mr a{text-decoration:none;opacity:.9;padding:0;background:none;backdrop-filter:none;border-radius:0;display:inline}
+.copy{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:#fff;color:#4f6787;cursor:pointer;transition:transform .2s}
+.copy:hover{transform:translateY(-1px)}
+.copy:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lantern{position:absolute;z-index:1;width:var(--s);height:calc(var(--s)*1.25);border-radius:40% 40% 30% 30%;background:radial-gradient(circle at 50% 75%,#ffe7b8,#f6a25b 55%,#d9733b);box-shadow:0 0 calc(var(--s)*1.3) calc(var(--s)*.3) rgba(255,170,90,.45);animation:rise var(--t) ease-in-out infinite alternate;opacity:.9}
+@keyframes rise{to{transform:translate(var(--x),-46px)}}
+.fine{position:relative;z-index:2;margin-top:48px;font-size:13px;opacity:.85}
+@media(max-width:900px){.intro,.dusk .in,.ia-hd,.flow{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:50%;right:auto;top:8%;bottom:8%;width:2px;height:auto;background:repeating-linear-gradient(180deg,#c8d3c2 0 6px,transparent 6px 12px)}.steps .dot{left:50%;top:8%;margin:-6px 0 0 -6px;animation-name:godown}}
+@keyframes godown{0%{top:8%}100%{top:92%}}
+@media(prefers-reduced-motion:reduce){.steps .dot{animation:none}}
+@media(max-width:600px){nav .links{display:none}.rot{height:3.8em}.facts{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.fc span{display:none}}
+@media(prefers-reduced-motion:reduce){.ring,.lantern{animation:none}.rot .w,.pin{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="mk" href="#">G. Pitronaci</a>
+  <div class="links"><a href="#sobre-mi" data-t="n1">About</a><a href="#tablero" data-t="n2">Experience</a><a href="#ia" data-t="n3">Science + AI</a><a href="#estudio" data-t="n4">Skills</a><a href="#contacto" data-t="n5">Contact</a></div>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" id="b-en" data-l="en" aria-pressed="true">EN</button><button type="button" id="b-es" data-l="es" aria-pressed="false">ES</button></div>
+</nav>
+
+<header class="hero">
+  <p class="kick" data-t="kick">Bionanotechnology<svg class="wv" viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5 C5 0 9 0 12 5 S19 10 22 5 S27 0 29 5" fill="none" stroke="#e48aa6" stroke-width="1.8" stroke-linecap="round"/></svg>AI &amp; Robotics<svg class="wv" viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5 C5 0 9 0 12 5 S19 10 22 5 S27 0 29 5" fill="none" stroke="#8fa9c2" stroke-width="1.8" stroke-linecap="round"/></svg>Business</p>
+  <h1>Giuliana Pitronaci</h1>
+  <p class="clear" data-t="clear">Nanotechnologist and chemist with hands-on experience in lab R&amp;D, water treatment and AI automation.</p>
+  <div class="rot" id="rot" aria-live="off"></div>
+  <div class="cta">
+    <a class="btn p" href="#contacto" data-t="cta">Get in touch</a>
+    <a class="btn" href="https://linkedin.com/in/giuliana-pitronaci">LinkedIn</a>
+  </div>
+  <div class="fan" id="fan"></div>
+</header>
+
+<section class="band" id="sobre-mi">
+  <div class="wrap intro">
+    <div class="me"><svg class="portrait" id="portrait" viewBox="43 51 726 978" role="img" aria-label="Illustration of Giuliana Pitronaci"><g fill="none" stroke="#1c1c1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M512 72Q503 65 496 62Q489 59 484.5 58Q480 57 468 57Q456 57 441.5 61Q427 65 418 69Q409 73 397 80.5Q385 88 371.5 99.5Q358 111 352.5 117Q347 123 341.5 130.5Q336 138 328.5 153L321 168" pathLength="1" style="--d:0.00s;--t:0.98s"/><path d="M439 78Q459 72 470 71.5Q481 71 487.5 72.5Q494 74 497 75.5Q500 77 505.5 82.5L511 88" pathLength="1" style="--d:0.01s;--t:0.35s"/><path d="M529 72Q539 74 548.5 79.5Q558 85 564.5 90.5Q571 96 576 101.5Q581 107 587.5 117Q594 127 602.5 144Q611 161 613.5 169.5Q616 178 619 184Q622 190 627 212Q632 234 634.5 257Q637 280 637 289.5Q637 299 635 312.5Q633 326 632 343Q631 360 630 361.5Q629 363 629 367Q629 371 628 375.5Q627 380 627 385.5L627 391" pathLength="1" style="--d:0.02s;--t:1.30s"/><path d="M447 97Q453 94 461.5 92Q470 90 480.5 90Q491 90 497 91.5Q503 93 509.5 97L516 101" pathLength="1" style="--d:0.03s;--t:0.35s"/><path d="M521 91Q526 110 526.5 116.5L527 123" pathLength="1" style="--d:0.05s;--t:0.35s"/><path d="M525 93Q530 106 531.5 112.5Q533 119 533 124.5Q533 130 532 132.5L531 135" pathLength="1" style="--d:0.06s;--t:0.35s"/><path d="M537 97Q545 95 550.5 97Q556 99 559 101Q562 103 570 111Q578 119 584.5 128Q591 137 596 146.5Q601 156 605 165.5Q609 175 611.5 183.5L614 192" pathLength="1" style="--d:0.07s;--t:0.54s"/><path d="M420 107Q404 116 395 122.5Q386 129 379.5 134.5Q373 140 362 151Q351 162 343 173.5Q335 185 332 191.5Q329 198 328.5 201L328 204" pathLength="1" style="--d:0.08s;--t:0.55s"/><path d="M520 113Q506 110 499.5 110Q493 110 478 113L463 116" pathLength="1" style="--d:0.09s;--t:0.35s"/><path d="M380 111Q375 114 365.5 123.5Q356 133 347 144.5Q338 156 330 170Q322 184 319 193L316 202" pathLength="1" style="--d:0.10s;--t:0.46s"/><path d="M545 119Q548 118 550 118.5Q552 119 556 121Q560 123 564.5 127.5Q569 132 573.5 139.5Q578 147 582.5 157.5Q587 168 590.5 178.5Q594 189 598.5 209Q603 229 605 244.5Q607 260 607 268.5L607 277" pathLength="1" style="--d:0.12s;--t:0.73s"/><path d="M471 121Q437 129 424 133.5Q411 138 402 142.5Q393 147 381 155.5Q369 164 361.5 171.5Q354 179 350 185L346 191" pathLength="1" style="--d:0.13s;--t:0.60s"/><path d="M522 125Q518 129 511.5 131.5Q505 134 495.5 135.5Q486 137 468.5 138Q451 139 436 143Q421 147 414.5 150Q408 153 398.5 159Q389 165 381.5 172Q374 179 373 181L372 183" pathLength="1" style="--d:0.14s;--t:0.67s"/><path d="M539 136Q548 135 552 136.5Q556 138 560 142.5Q564 147 567 154L570 161" pathLength="1" style="--d:0.15s;--t:0.35s"/><path d="M544 140Q550 143 555 148Q560 153 563.5 158L567 163" pathLength="1" style="--d:0.16s;--t:0.35s"/><path d="M568 165L571 166" pathLength="1" style="--d:0.17s;--t:0.35s"/><path d="M572 167Q576 176 578 187.5Q580 199 581.5 223.5L583 248" pathLength="1" style="--d:0.18s;--t:0.35s"/><path d="M362 191Q346 208 343.5 209L341 210" pathLength="1" style="--d:0.20s;--t:0.35s"/><path d="M366 192Q366 194 363 198.5L360 203" pathLength="1" style="--d:0.21s;--t:0.35s"/><path d="M407 202Q416 204 421.5 207L427 210" pathLength="1" style="--d:0.22s;--t:0.35s"/><path d="M425 205L438 215" pathLength="1" style="--d:0.23s;--t:0.35s"/><path d="M396 208Q392 208 390 209L388 210" pathLength="1" style="--d:0.24s;--t:0.35s"/><path d="M441 209Q446 213 447.5 215.5L449 218" pathLength="1" style="--d:0.25s;--t:0.35s"/><path d="M351 217Q347 224 345.5 225.5Q344 227 343 227Q342 227 338.5 221.5Q335 216 332.5 213.5Q330 211 328 210Q326 209 322 209Q318 209 315.5 210.5Q313 212 309 217.5Q305 223 303 233.5Q301 244 301.5 252.5Q302 261 305 273.5Q308 286 311 292Q314 298 315.5 299.5L317 301" pathLength="1" style="--d:0.27s;--t:0.60s"/><path d="M389 211L393 211" pathLength="1" style="--d:0.28s;--t:0.35s"/><path d="M458 215Q465 228 465.5 225.5Q466 223 464.5 219.5L463 216" pathLength="1" style="--d:0.29s;--t:0.35s"/><path d="M457 216L459 222" pathLength="1" style="--d:0.30s;--t:0.35s"/><path d="M353 218Q353 221 350.5 227Q348 233 347 239L346 245" pathLength="1" style="--d:0.31s;--t:0.35s"/><path d="M469 219L471 232" pathLength="1" style="--d:0.32s;--t:0.35s"/><path d="M459 223Q460 224 459.5 224.5Q459 225 458.5 224.5L458 224" pathLength="1" style="--d:0.34s;--t:0.35s"/><path d="M333 236Q328 226 326.5 224.5Q325 223 322.5 223Q320 223 316.5 227.5Q313 232 312 236Q311 240 311 246.5L311 253" pathLength="1" style="--d:0.35s;--t:0.35s"/><path d="M616 231Q621 275 620.5 276.5Q620 278 620.5 285Q621 292 620.5 292.5Q620 293 620 302Q620 311 619 321Q618 331 615 351Q612 371 610.5 392L609 413" pathLength="1" style="--d:0.36s;--t:0.73s"/><path d="M540 237L531 245" pathLength="1" style="--d:0.37s;--t:0.35s"/><path d="M552 237Q544 239 540 241.5L536 244" pathLength="1" style="--d:0.38s;--t:0.35s"/><path d="M555 240Q551 240 545.5 242.5L540 245" pathLength="1" style="--d:0.39s;--t:0.35s"/><path d="M567 240Q560 241 553 243.5L546 246" pathLength="1" style="--d:0.40s;--t:0.35s"/><path d="M569 240L572 241" pathLength="1" style="--d:0.42s;--t:0.35s"/><path d="M568 241Q569 242 570.5 241.5L572 241" pathLength="1" style="--d:0.43s;--t:0.35s"/><path d="M572 241L576 241" pathLength="1" style="--d:0.44s;--t:0.35s"/><path d="M401 246L406 252" pathLength="1" style="--d:0.45s;--t:0.35s"/><path d="M568 247Q576 247 579 248L582 249" pathLength="1" style="--d:0.46s;--t:0.35s"/><path d="M583 250Q583 267 583.5 267.5Q584 268 584 288Q584 308 583.5 309L583 310" pathLength="1" style="--d:0.47s;--t:0.35s"/><path d="M333 253Q329 254 326 257.5Q323 261 323 263.5Q323 266 325.5 270L328 274" pathLength="1" style="--d:0.49s;--t:0.35s"/><path d="M405 253L398 254" pathLength="1" style="--d:0.50s;--t:0.35s"/><path d="M407 253L410 255" pathLength="1" style="--d:0.51s;--t:0.35s"/><path d="M410 256L404 259" pathLength="1" style="--d:0.52s;--t:0.35s"/><path d="M411 256Q423 263 427.5 264Q432 265 436.5 265Q441 265 448 263.5L455 262" pathLength="1" style="--d:0.53s;--t:0.35s"/><path d="M514 258Q510 262 507 267.5Q504 273 502.5 280.5Q501 288 501 295L501 302" pathLength="1" style="--d:0.54s;--t:0.35s"/><path d="M536 266L526 269" pathLength="1" style="--d:0.55s;--t:0.35s"/><path d="M522 278Q530 285 534 287Q538 289 544 290.5Q550 292 555 291.5L560 291" pathLength="1" style="--d:0.57s;--t:0.35s"/><path d="M569 286Q566 287 565.5 288L565 289" pathLength="1" style="--d:0.58s;--t:0.35s"/><path d="M564 290L561 291" pathLength="1" style="--d:0.59s;--t:0.35s"/><path d="M565 290L569 292" pathLength="1" style="--d:0.60s;--t:0.35s"/><path d="M561 292L563 295" pathLength="1" style="--d:0.61s;--t:0.35s"/><path d="M323 296L319 301" pathLength="1" style="--d:0.62s;--t:0.35s"/><path d="M337 298L338 309" pathLength="1" style="--d:0.64s;--t:0.35s"/><path d="M324 299L321 306" pathLength="1" style="--d:0.65s;--t:0.35s"/><path d="M318 302Q316 309 316 314Q316 319 317.5 322Q319 325 320 325.5L321 326" pathLength="1" style="--d:0.66s;--t:0.35s"/><path d="M322 307Q331 311 334 310.5L337 310" pathLength="1" style="--d:0.67s;--t:0.35s"/><path d="M321 308Q320 318 321 321.5L322 325" pathLength="1" style="--d:0.68s;--t:0.35s"/><path d="M338 311Q342 354 347 365L352 376" pathLength="1" style="--d:0.69s;--t:0.35s"/><path d="M582 311Q578 329 572 345Q566 361 557 378Q548 395 543 401L538 407" pathLength="1" style="--d:0.70s;--t:0.44s"/><path d="M584 311Q586 317 586 341Q586 365 582 386Q578 407 573.5 424Q569 441 560 466.5Q551 492 542.5 509.5Q534 527 525 541Q516 555 509 564L502 573" pathLength="1" style="--d:0.72s;--t:1.14s"/><path d="M308 317Q310 365 308 382.5Q306 400 302 416.5Q298 433 295.5 439Q293 445 292 449.5Q291 454 287.5 461L284 468" pathLength="1" style="--d:0.73s;--t:0.63s"/><path d="M333 318Q330 326 328 327Q326 328 325 327.5L324 327" pathLength="1" style="--d:0.74s;--t:0.35s"/><path d="M456 325Q462 324 465.5 326.5L469 329" pathLength="1" style="--d:0.75s;--t:0.35s"/><path d="M501 331L488 337" pathLength="1" style="--d:0.76s;--t:0.35s"/><path d="M328 341Q328 361 326.5 375Q325 389 323.5 397.5Q322 406 317.5 422L313 438" pathLength="1" style="--d:0.77s;--t:0.40s"/><path d="M414 346Q413 347 417 350.5Q421 354 428 357.5Q435 361 439 362L443 363" pathLength="1" style="--d:0.79s;--t:0.35s"/><path d="M337 356Q337 385 334 402L331 419" pathLength="1" style="--d:0.80s;--t:0.35s"/><path d="M572 361Q562 401 556.5 418Q551 435 546 448Q541 461 535 472.5L529 484" pathLength="1" style="--d:0.81s;--t:0.54s"/><path d="M449 366Q466 372 473 373.5Q480 375 495.5 375Q511 375 514.5 374L518 373" pathLength="1" style="--d:0.82s;--t:0.35s"/><path d="M351 377Q350 378 350.5 380Q351 382 350.5 407.5Q350 433 347.5 448Q345 463 343.5 465L342 467" pathLength="1" style="--d:0.83s;--t:0.36s"/><path d="M353 377Q359 385 376 402Q393 419 399 424Q405 429 409.5 431.5L414 434" pathLength="1" style="--d:0.84s;--t:0.35s"/><path d="M448 381Q462 386 470.5 387L479 388" pathLength="1" style="--d:0.86s;--t:0.35s"/><path d="M577 385Q562 447 556 463Q550 479 539 500Q528 521 521 531.5Q514 542 510.5 546L507 550" pathLength="1" style="--d:0.87s;--t:0.75s"/><path d="M624 396Q622 400 620.5 408.5Q619 417 615.5 427.5Q612 438 611.5 443L611 448" pathLength="1" style="--d:0.88s;--t:0.35s"/><path d="M598 410Q591 432 578.5 460Q566 488 557 505Q548 522 539.5 534.5L531 547" pathLength="1" style="--d:0.89s;--t:0.63s"/><path d="M534 411Q528 417 517 424.5L506 432" pathLength="1" style="--d:0.90s;--t:0.35s"/><path d="M345 414Q331 425 321.5 434.5Q312 444 308 449Q304 454 284.5 484.5L265 515" pathLength="1" style="--d:0.91s;--t:0.52s"/><path d="M539 420Q532 430 524 447.5Q516 465 513 476.5Q510 488 509 496.5L508 505" pathLength="1" style="--d:0.92s;--t:0.38s"/><path d="M505 433Q502 433 494 437.5L486 442" pathLength="1" style="--d:0.94s;--t:0.35s"/><path d="M506 434Q501 447 500.5 453.5L500 460" pathLength="1" style="--d:0.95s;--t:0.35s"/><path d="M418 437Q436 444 443.5 445Q451 446 463.5 446L476 446" pathLength="1" style="--d:0.96s;--t:0.35s"/><path d="M619 442L615 454" pathLength="1" style="--d:0.97s;--t:0.35s"/><path d="M520 443Q516 449 511.5 460.5Q507 472 505 479.5Q503 487 501.5 489L500 491" pathLength="1" style="--d:0.98s;--t:0.35s"/><path d="M611 448Q608 450 605.5 457.5Q603 465 597 475Q591 485 590.5 487Q590 489 583 499Q576 509 568.5 518Q561 527 547.5 539.5L534 552" pathLength="1" style="--d:0.99s;--t:0.53s"/><path d="M611 448L614 454" pathLength="1" style="--d:1.01s;--t:0.35s"/><path d="M508 451Q503 460 502 460.5L501 461" pathLength="1" style="--d:1.02s;--t:0.35s"/><path d="M614 455Q616 464 615.5 467L615 470" pathLength="1" style="--d:1.03s;--t:0.35s"/><path d="M320 169Q317 171 314 177Q311 183 303.5 201.5Q296 220 293 233.5Q290 247 289.5 260L289 273" pathLength="1" style="--d:1.04s;--t:0.45s"/><path d="M291 276L293 323" pathLength="1" style="--d:1.05s;--t:0.35s"/><path d="M294 324Q295 325 295.5 340Q296 355 295.5 355.5Q295 356 295 364.5Q295 373 293.5 386.5Q292 400 286.5 426Q281 452 277.5 461.5L274 471" pathLength="1" style="--d:1.06s;--t:0.60s"/><path d="M292 325Q290 352 287.5 365.5Q285 379 274.5 416.5Q264 454 262.5 466.5Q261 479 261 484Q261 489 261.5 489.5L262 490" pathLength="1" style="--d:1.07s;--t:0.69s"/><path d="M627 397Q628 417 629.5 428Q631 439 635 453.5Q639 468 645 481Q651 494 655.5 501Q660 508 662 510Q664 512 664 513.5L664 515" pathLength="1" style="--d:1.09s;--t:0.51s"/><path d="M620 435L620 441" pathLength="1" style="--d:1.10s;--t:0.35s"/><path d="M620 443Q623 459 625.5 466.5Q628 474 633.5 483.5Q639 493 646.5 501.5Q654 510 654 511L654 512" pathLength="1" style="--d:1.11s;--t:0.35s"/><path d="M500 462L498 470" pathLength="1" style="--d:1.12s;--t:0.35s"/><path d="M340 467Q339 466 338.5 467L338 468" pathLength="1" style="--d:1.13s;--t:0.35s"/><path d="M498 470Q494 473 488 485.5Q482 498 479.5 506Q477 514 476.5 516.5Q476 519 476.5 521L477 523" pathLength="1" style="--d:1.14s;--t:0.35s"/><path d="M498 470Q499 471 499 480.5L499 490" pathLength="1" style="--d:1.16s;--t:0.35s"/><path d="M615 471Q614 472 614 482L614 492" pathLength="1" style="--d:1.17s;--t:0.35s"/><path d="M616 471Q618 473 620 479.5Q622 486 627.5 495.5L633 505" pathLength="1" style="--d:1.18s;--t:0.35s"/><path d="M283 480L276 484" pathLength="1" style="--d:1.19s;--t:0.35s"/><path d="M334 483L333 486" pathLength="1" style="--d:1.20s;--t:0.35s"/><path d="M271 486L262 490" pathLength="1" style="--d:1.21s;--t:0.35s"/><path d="M330 486L330 489" pathLength="1" style="--d:1.22s;--t:0.35s"/><path d="M333 486L331 490" pathLength="1" style="--d:1.24s;--t:0.35s"/><path d="M608 490Q611 493 612 493L613 493" pathLength="1" style="--d:1.25s;--t:0.35s"/><path d="M260 492Q245 497 230 504Q215 511 197.5 515Q180 519 178 520Q176 521 174 521Q172 521 155.5 526Q139 531 138 532Q137 533 136 532.5L135 532" pathLength="1" style="--d:1.26s;--t:0.55s"/><path d="M499 492L499 503" pathLength="1" style="--d:1.27s;--t:0.35s"/><path d="M261 493L262 509" pathLength="1" style="--d:1.28s;--t:0.35s"/><path d="M329 493Q326 496 323 506.5L320 517" pathLength="1" style="--d:1.29s;--t:0.35s"/><path d="M330 493Q331 494 331 499.5Q331 505 334.5 520L338 535" pathLength="1" style="--d:1.31s;--t:0.35s"/><path d="M614 494L614 497" pathLength="1" style="--d:1.32s;--t:0.35s"/><path d="M593 495Q593 509 591 524.5Q589 540 584.5 557.5Q580 575 576.5 585.5Q573 596 567 611Q561 626 554 639.5Q547 653 545 658.5Q543 664 540 668.5Q537 673 532.5 683Q528 693 526 695.5Q524 698 516.5 713Q509 728 504.5 739Q500 750 496 762.5Q492 775 489 788.5Q486 802 483.5 821.5Q481 841 481.5 858.5Q482 876 484 885.5Q486 895 488 899L490 903" pathLength="1" style="--d:1.33s;--t:1.30s"/><path d="M615 498L632 506" pathLength="1" style="--d:1.34s;--t:0.35s"/><path d="M614 499Q614 526 614.5 526.5Q615 527 615 535.5Q615 544 615.5 544.5Q616 545 616.5 560Q617 575 617.5 575.5Q618 576 618 590Q618 604 613 633.5L608 663" pathLength="1" style="--d:1.35s;--t:0.65s"/><path d="M498 504Q495 507 493.5 512Q492 517 488 525.5L484 534" pathLength="1" style="--d:1.36s;--t:0.35s"/><path d="M499 504Q502 529 502 540Q502 551 501 561L500 571" pathLength="1" style="--d:1.38s;--t:0.35s"/><path d="M633 506L641 511" pathLength="1" style="--d:1.39s;--t:0.35s"/><path d="M492 510Q483 519 480 521L477 523" pathLength="1" style="--d:1.40s;--t:0.35s"/><path d="M643 511L653 513" pathLength="1" style="--d:1.41s;--t:0.35s"/><path d="M642 512Q642 514 646.5 517.5Q651 521 656 523.5Q661 526 666 527.5L671 529" pathLength="1" style="--d:1.42s;--t:0.35s"/><path d="M655 513L663 516" pathLength="1" style="--d:1.43s;--t:0.35s"/><path d="M667 517Q675 519 679.5 522L684 525" pathLength="1" style="--d:1.44s;--t:0.35s"/><path d="M264 519Q259 528 251 555L243 582" pathLength="1" style="--d:1.46s;--t:0.35s"/><path d="M666 520L674 527" pathLength="1" style="--d:1.47s;--t:0.35s"/><path d="M320 521Q319 527 319.5 527.5Q320 528 320 539Q320 550 321 558.5Q322 567 324 576.5Q326 586 327.5 588Q329 590 333.5 605L338 620" pathLength="1" style="--d:1.48s;--t:0.41s"/><path d="M324 524L337 536" pathLength="1" style="--d:1.49s;--t:0.35s"/><path d="M244 583Q247 581 257 560.5Q267 540 273.5 533Q280 526 282 525Q284 524 286 524Q288 524 290.5 526Q293 528 293.5 534Q294 540 290 549.5Q286 559 283.5 567.5Q281 576 282 579.5Q283 583 285.5 585.5L288 588" pathLength="1" style="--d:1.50s;--t:0.60s"/><path d="M690 526Q691 525 698.5 525Q706 525 710 526Q714 527 719.5 529.5Q725 532 731 536.5L737 541" pathLength="1" style="--d:1.51s;--t:0.35s"/><path d="M474 526Q445 541 436.5 543.5Q428 546 413.5 548.5Q399 551 386 551Q373 551 364.5 549Q356 547 349.5 544.5L343 542" pathLength="1" style="--d:1.53s;--t:0.56s"/><path d="M483 526L481 532" pathLength="1" style="--d:1.54s;--t:0.35s"/><path d="M684 526L681 528" pathLength="1" style="--d:1.55s;--t:0.35s"/><path d="M685 526L689 526" pathLength="1" style="--d:1.56s;--t:0.35s"/><path d="M475 527Q473 540 473 542.5Q473 545 474 546L475 547" pathLength="1" style="--d:1.57s;--t:0.35s"/><path d="M690 527L696 532" pathLength="1" style="--d:1.58s;--t:0.35s"/><path d="M674 528L671 529" pathLength="1" style="--d:1.59s;--t:0.35s"/><path d="M675 528L681 528" pathLength="1" style="--d:1.61s;--t:0.35s"/><path d="M681 528Q685 531 690 532L695 533" pathLength="1" style="--d:1.62s;--t:0.35s"/><path d="M671 529Q644 544 632.5 553L621 562" pathLength="1" style="--d:1.63s;--t:0.35s"/><path d="M134 532Q97 568 86.5 577L76 586" pathLength="1" style="--d:1.64s;--t:0.35s"/><path d="M606 533Q605 560 604 567Q603 574 599 597.5Q595 621 591.5 634Q588 647 583 660.5Q578 674 567.5 697Q557 720 555 722.5Q553 725 548.5 734.5Q544 744 540.5 749Q537 754 536 757Q535 760 533.5 761.5Q532 763 524.5 778Q517 793 511.5 806Q506 819 500 840.5Q494 862 493 869.5Q492 877 492.5 880.5L493 884" pathLength="1" style="--d:1.65s;--t:1.30s"/><path d="M697 533Q700 535 703.5 535Q707 535 710.5 536L714 537" pathLength="1" style="--d:1.66s;--t:0.35s"/><path d="M338 536L342 542" pathLength="1" style="--d:1.68s;--t:0.35s"/><path d="M714 537Q715 536 715.5 536.5Q716 537 715.5 537.5L715 538" pathLength="1" style="--d:1.69s;--t:0.35s"/><path d="M715 538Q724 546 727 550.5L730 555" pathLength="1" style="--d:1.70s;--t:0.35s"/><path d="M499 540Q496 555 482.5 587.5Q469 620 467 630Q465 640 465 647L465 654" pathLength="1" style="--d:1.71s;--t:0.49s"/><path d="M342 543L349 567" pathLength="1" style="--d:1.72s;--t:0.35s"/><path d="M475 547L470 560" pathLength="1" style="--d:1.73s;--t:0.35s"/><path d="M558 548Q557 559 555 567.5Q553 576 546 596.5Q539 617 518 663Q497 709 493.5 719Q490 729 487.5 734Q485 739 481.5 750Q478 761 475 777.5Q472 794 472 805Q472 816 474 829.5L476 843" pathLength="1" style="--d:1.74s;--t:1.28s"/><path d="M311 555Q305 569 299 579Q293 589 282.5 602.5Q272 616 257 630.5Q242 645 207 674Q172 703 149 725L126 747" pathLength="1" style="--d:1.76s;--t:1.07s"/><path d="M326 556Q334 563 341 565.5L348 568" pathLength="1" style="--d:1.77s;--t:0.35s"/><path d="M243 557Q233 572 209 600Q185 628 173.5 643.5Q162 659 157 667Q152 675 149 681.5Q146 688 143 695.5Q140 703 139.5 706.5L139 710" pathLength="1" style="--d:1.78s;--t:0.75s"/><path d="M727 557Q732 566 739 571.5L746 577" pathLength="1" style="--d:1.79s;--t:0.35s"/><path d="M530 558Q522 581 518 588.5Q514 596 511 600Q508 604 508 605Q508 606 496 622.5Q484 639 475.5 649.5Q467 660 465.5 661L464 662" pathLength="1" style="--d:1.80s;--t:0.51s"/><path d="M553 558Q545 585 534 605.5Q523 626 510.5 641.5Q498 657 484 670.5Q470 684 464.5 688.5Q459 693 458 693L457 693" pathLength="1" style="--d:1.81s;--t:0.68s"/><path d="M466 565Q444 597 444 598L444 599" pathLength="1" style="--d:1.83s;--t:0.35s"/><path d="M468 566Q459 591 456.5 605.5Q454 620 455 631.5Q456 643 459.5 652.5L463 662" pathLength="1" style="--d:1.84s;--t:0.41s"/><path d="M349 568L352 570" pathLength="1" style="--d:1.85s;--t:0.35s"/><path d="M353 570Q374 573 383.5 573Q393 573 393.5 572.5Q394 572 395.5 572.5L397 573" pathLength="1" style="--d:1.86s;--t:0.35s"/><path d="M352 571Q355 582 360 592Q365 602 368 610.5Q371 619 380.5 635.5L390 652" pathLength="1" style="--d:1.87s;--t:0.37s"/><path d="M502 573L500 575" pathLength="1" style="--d:1.88s;--t:0.35s"/><path d="M499 576L489 626" pathLength="1" style="--d:1.90s;--t:0.35s"/><path d="M310 579Q307 587 302 595Q297 603 287 615.5Q277 628 264.5 640Q252 652 235 666Q218 680 199.5 696.5Q181 713 170 724Q159 735 153 743L147 751" pathLength="1" style="--d:1.91s;--t:0.95s"/><path d="M755 583Q759 587 760 590Q761 593 761 598Q761 603 758 617L755 631" pathLength="1" style="--d:1.92s;--t:0.35s"/><path d="M243 584L241 591" pathLength="1" style="--d:1.93s;--t:0.35s"/><path d="M74 588L69 595" pathLength="1" style="--d:1.94s;--t:0.35s"/><path d="M745 592Q738 596 726.5 606Q715 616 702.5 628.5Q690 641 681.5 651Q673 661 667 670.5Q661 680 659.5 684L658 688" pathLength="1" style="--d:1.95s;--t:0.52s"/><path d="M66 601Q61 617 61 626Q61 635 64.5 655L68 675" pathLength="1" style="--d:1.96s;--t:0.35s"/><path d="M440 604Q416 636 407 646Q398 656 401 661Q404 666 403.5 669.5Q403 673 401.5 674.5Q400 676 397.5 676Q395 676 392.5 673.5Q390 671 389.5 669.5Q389 668 389.5 664.5Q390 661 393 656.5L396 652" pathLength="1" style="--d:1.98s;--t:0.49s"/><path d="M75 609Q79 626 84 640.5Q89 655 95 669Q101 683 112 705Q123 727 124 730.5L125 734" pathLength="1" style="--d:1.99s;--t:0.56s"/><path d="M343 634Q345 654 347 662Q349 670 355.5 706.5Q362 743 363 745.5Q364 748 364 750.5Q364 753 365.5 758Q367 763 367 766Q367 769 368 772Q369 775 374 807Q379 839 381.5 862.5Q384 886 384 894.5Q384 903 384.5 903.5Q385 904 385 911.5Q385 919 385.5 919.5Q386 920 386 927Q386 934 386.5 934.5Q387 935 387 942Q387 949 388 953.5Q389 958 389 962L389 966" pathLength="1" style="--d:2.00s;--t:1.30s"/><path d="M758 639Q755 655 754.5 672Q754 689 754.5 689.5Q755 690 755 699.5Q755 709 755.5 709.5Q756 710 757 732Q758 754 758.5 754.5Q759 755 759.5 783Q760 811 761 818.5Q762 826 762 833.5L762 841" pathLength="1" style="--d:2.01s;--t:0.80s"/><path d="M717 662Q725 658 726.5 658Q728 658 729 659Q730 660 729.5 663Q729 666 726 669.5Q723 673 714.5 678.5Q706 684 691.5 690.5Q677 697 658.5 706.5Q640 716 634.5 720Q629 724 625.5 728.5L622 733" pathLength="1" style="--d:2.02s;--t:0.61s"/><path d="M463 663Q463 665 453 677.5Q443 690 436 701L429 712" pathLength="1" style="--d:2.03s;--t:0.35s"/><path d="M609 664Q611 666 611 667.5Q611 669 614.5 677Q618 685 622 701.5L626 718" pathLength="1" style="--d:2.05s;--t:0.35s"/><path d="M607 665Q603 683 600.5 689Q598 695 597.5 698Q597 701 592.5 713Q588 725 583 735Q578 745 577.5 747.5Q577 750 571 760Q565 770 564 773Q563 776 558.5 782Q554 788 554 789Q554 790 541 806.5Q528 823 521.5 832.5Q515 842 507 857L499 872" pathLength="1" style="--d:2.06s;--t:0.97s"/><path d="M472 672Q469 674 462.5 682.5L456 691" pathLength="1" style="--d:2.07s;--t:0.35s"/><path d="M67 676Q65 687 61.5 697.5Q58 708 58 716Q58 724 65 743.5Q72 763 77.5 784.5L83 806" pathLength="1" style="--d:2.08s;--t:0.55s"/><path d="M68 676Q70 680 70 682L70 684" pathLength="1" style="--d:2.09s;--t:0.35s"/><path d="M86 679Q83 676 82 676Q81 676 80.5 677.5Q80 679 85 688Q90 697 99 709.5Q108 722 114.5 728.5L121 735" pathLength="1" style="--d:2.10s;--t:0.35s"/><path d="M605 692Q611 709 613 718L615 727" pathLength="1" style="--d:2.11s;--t:0.35s"/><path d="M455 694L437 712" pathLength="1" style="--d:2.13s;--t:0.35s"/><path d="M429 715L421 724" pathLength="1" style="--d:2.14s;--t:0.35s"/><path d="M435 716Q435 719 432.5 722Q430 725 424 736Q418 747 414 759Q410 771 409 777L408 783" pathLength="1" style="--d:2.15s;--t:0.35s"/><path d="M420 725Q398 739 392.5 744Q387 749 386 751L385 753" pathLength="1" style="--d:2.16s;--t:0.35s"/><path d="M421 726Q409 759 408 767.5L407 776" pathLength="1" style="--d:2.17s;--t:0.35s"/><path d="M618 740Q595 774 586 792Q577 810 567.5 825.5Q558 841 555 847.5Q552 854 552 858.5Q552 863 553 864.5L554 866" pathLength="1" style="--d:2.18s;--t:0.59s"/><path d="M123 758Q125 764 131.5 773.5Q138 783 160.5 810Q183 837 193 851Q203 865 214.5 884Q226 903 233 917.5L240 932" pathLength="1" style="--d:2.20s;--t:0.86s"/><path d="M383 758Q387 768 398.5 783Q410 798 414 804.5L418 811" pathLength="1" style="--d:2.21s;--t:0.35s"/><path d="M147 761Q151 770 162.5 785Q174 800 183.5 811Q193 822 201.5 833Q210 844 210.5 845.5L211 847" pathLength="1" style="--d:2.22s;--t:0.43s"/><path d="M64 768Q64 790 62.5 804.5Q61 819 55 853.5Q49 888 49.5 896.5Q50 905 54.5 922.5Q59 940 59.5 946.5L60 953" pathLength="1" style="--d:2.23s;--t:0.75s"/><path d="M419 813Q464 884 469 894.5Q474 905 475 909.5Q476 914 477 915.5Q478 917 478 921Q478 925 479 928.5L480 932" pathLength="1" style="--d:2.24s;--t:0.55s"/><path d="M416 815Q416 825 414.5 836Q413 847 405.5 882Q398 917 395.5 934Q393 951 392.5 955.5Q392 960 392.5 985.5L393 1011" pathLength="1" style="--d:2.25s;--t:0.79s"/><path d="M756 821Q755 842 752 854Q749 866 748.5 871L748 876" pathLength="1" style="--d:2.26s;--t:0.35s"/><path d="M548 860Q544 860 542 861Q540 862 534 867.5Q528 873 521 881.5Q514 890 506.5 901Q499 912 499 913Q499 914 497 916L495 918" pathLength="1" style="--d:2.28s;--t:0.35s"/><path d="M634 874Q638 882 638 883.5Q638 885 637 888Q636 891 632.5 893Q629 895 622.5 895Q616 895 610 893.5Q604 892 583.5 884Q563 876 558.5 876Q554 876 552.5 877.5Q551 879 552.5 881L554 883" pathLength="1" style="--d:2.29s;--t:0.46s"/><path d="M747 877Q744 881 741 891Q738 901 731.5 917Q725 933 723 940.5Q721 948 720 949.5Q719 951 718.5 954.5L718 958" pathLength="1" style="--d:2.30s;--t:0.36s"/><path d="M748 877Q751 898 754.5 912.5Q758 927 760 939Q762 951 762 964Q762 977 755.5 996Q749 1015 749 1016.5L749 1018" pathLength="1" style="--d:2.31s;--t:0.59s"/><path d="M202 878Q194 902 194 907.5L194 913" pathLength="1" style="--d:2.32s;--t:0.35s"/><path d="M496 879L494 884" pathLength="1" style="--d:2.33s;--t:0.35s"/><path d="M234 880Q257 922 282 961.5Q307 1001 308 1003.5L309 1006" pathLength="1" style="--d:2.35s;--t:0.60s"/><path d="M493 885L491 902" pathLength="1" style="--d:2.36s;--t:0.35s"/><path d="M206 889Q208 897 208 905.5Q208 914 205.5 928.5Q203 943 199 955Q195 967 191.5 974.5Q188 982 184 988.5Q180 995 177 998L174 1001" pathLength="1" style="--d:2.37s;--t:0.49s"/><path d="M569 896Q570 900 572.5 903Q575 906 594 923.5Q613 941 622.5 948.5Q632 956 645 964Q658 972 669.5 977Q681 982 688.5 984.5Q696 987 701.5 988Q707 989 714.5 987.5Q722 986 725.5 982.5L729 979" pathLength="1" style="--d:2.38s;--t:0.79s"/><path d="M491 904Q492 914 493 916L494 918" pathLength="1" style="--d:2.39s;--t:0.35s"/><path d="M494 919L494 923" pathLength="1" style="--d:2.40s;--t:0.35s"/><path d="M493 924Q484 941 481 949Q478 957 478 959L478 961" pathLength="1" style="--d:2.42s;--t:0.35s"/><path d="M494 924L497 932" pathLength="1" style="--d:2.43s;--t:0.35s"/><path d="M241 933L243 936" pathLength="1" style="--d:2.44s;--t:0.35s"/><path d="M240 934L241 937" pathLength="1" style="--d:2.45s;--t:0.35s"/><path d="M245 938Q284 995 291 1009L298 1023" pathLength="1" style="--d:2.46s;--t:0.41s"/><path d="M242 940Q256 973 260 980.5L264 988" pathLength="1" style="--d:2.47s;--t:0.35s"/><path d="M60 953Q57 957 56.5 959.5Q56 962 54.5 976.5Q53 991 53 998.5Q53 1006 54.5 1014L56 1022" pathLength="1" style="--d:2.48s;--t:0.35s"/><path d="M60 953Q62 957 62.5 966Q63 975 64 978L65 981" pathLength="1" style="--d:2.50s;--t:0.35s"/><path d="M516 978Q517 974 519.5 971.5Q522 969 529 965.5Q536 962 540.5 961Q545 960 558.5 960Q572 960 588 964.5Q604 969 613.5 973.5Q623 978 630.5 983L638 988" pathLength="1" style="--d:2.51s;--t:0.55s"/><path d="M497 962Q495 962 489.5 965.5Q484 969 479 974Q474 979 474 980L474 981" pathLength="1" style="--d:2.52s;--t:0.35s"/><path d="M515 979Q505 977 497 977Q489 977 484.5 978Q480 979 477.5 980.5L475 982" pathLength="1" style="--d:2.53s;--t:0.35s"/><path d="M516 979Q534 987 543.5 993Q553 999 555 1001L557 1003" pathLength="1" style="--d:2.54s;--t:0.35s"/><path d="M473 982Q470 986 469.5 989L469 992" pathLength="1" style="--d:2.55s;--t:0.35s"/><path d="M255 990Q237 1001 222 1012L207 1023" pathLength="1" style="--d:2.57s;--t:0.35s"/><path d="M470 993L474 995" pathLength="1" style="--d:2.58s;--t:0.35s"/><path d="M468 994Q462 1010 460.5 1016.5L459 1023" pathLength="1" style="--d:2.59s;--t:0.35s"/></g><g class="dots"><ellipse cx="396" cy="306" rx="24" ry="13" fill="#e7b7c2" opacity=".5"/><ellipse cx="556" cy="322" rx="19" ry="12" fill="#e7b7c2" opacity=".5"/><circle cx="397" cy="662" r="6" fill="#d6a85a"/></g></svg>
+
+    <blockquote data-t="quote">“She is a <mark>scientist</mark>.” And a little bit of everything else.</blockquote></div>
+    <div>
+      <p data-t="p1">I’m a nanotechnologist with a master’s in Chemistry from KU Leuven, graduated <strong>Cum Laude</strong>. I’ve labelled DNA one molecule at a time, tested how to get PFAS out of water and, since 2022, worked in foreign trade and marketing for a medical device company.</p>
+      <p data-t="p2">Along the way I learned to automate with AI (n8n, OpenAI, Claude, Python), and today those tools run every week in a real company.</p>
+      <div class="facts">
+        <div data-t="f1"><b>Open to relocation</b>anywhere in the world</div>
+        <div data-t="f2"><b>EU citizen</b>no visa needed in the EU</div>
+        <div data-t="f3"><b>Three languages</b>Spanish, English C1, Italian A2</div>
+        <div data-t="f4"><b>Looking for</b>roles where science, tech and business meet</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tablero">
+  <div class="wrap">
+    <div class="board-hd">
+      <h2 class="serif" style="margin:0;font-size:clamp(36px,4.6vw,56px);line-height:1.02" data-t="bh">My board</h2>
+      <p data-t="bp">Three threads that cross: science, water and industry, and AI applied to business.</p>
+    </div>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<section class="band ia" id="ia">
+  <div class="wrap">
+    <div class="ia-hd">
+      <h2 data-t="ih">Science <i>+</i> AI</h2>
+      <p data-t="ip">I don’t just use artificial intelligence: I build workflows that run on their own and keep them running in a real business. Here are three I designed and built end to end.</p>
+    </div>
+    <div class="flows" id="flows"></div>
+  </div>
+</section>
+
+<div style="height:clamp(24px,3vw,40px)"></div>
+<section class="studio" id="estudio">
+  <div class="hd">
+    <h2 data-t="sh">What I can do</h2>
+    <p data-t="sp">Every piece of this mosaic is something I’ve used in real work. Hover to pause it.</p>
+  </div>
+  <div class="rings" id="rings" aria-hidden="true"></div>
+  <div class="giant" data-t="giant">Science</div>
+  <div class="skills" id="skills"></div>
+</section>
+
+<div style="height:clamp(24px,3vw,40px)"></div>
+<footer class="dusk band" id="contacto">
+  <div id="lan"></div>
+  <div class="wrap in">
+    <h2 data-t="ch">Shall we talk about <i>what’s next</i>?</h2>
+    <div class="cl">
+      <div class="mailrow"><span>Email</span><span class="mr"><a href="mailto:gpitronaci01@gmail.com" id="mail">gpitronaci01@gmail.com</a><button type="button" class="copy" id="copy" data-t="copy">Copy</button></span></div>
+      <a href="https://linkedin.com/in/giuliana-pitronaci"><span>LinkedIn</span><span>in/giuliana-pitronaci</span></a>
+      <a href="https://github.com/giulianapitronaci-sudo/ai-job-search-agent"><span>GitHub</span><span>giulianapitronaci-sudo</span></a>
+      <div data-t="base"><span>Location</span><span>Open to relocation · EU citizen</span></div>
+    </div>
+  </div>
+  <p class="wrap fine" data-t="fine">Illustrations hand-drawn in code, inspired by my work. © 2026 Giuliana Pitronaci</p>
+</footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let uid=0;
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+const grad=(id,a,b,v)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const S={
+ /* thesis: double helix built from mosaic tiles, labelled sites glow pink (methylated) and blue (unmethylated) */
+ dna(){const g='g'+(++uid);let s=grad(g,'#c4d0db','#eef0f3',1)+`<rect width="300" height="400" fill="url(#${g})"/>`,k=0;
+  for(let y=10;y<=390;y+=24){const a=Math.sin(y/42),x1=150+88*a,x2=150-88*a;
+   s+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>`;
+   if(k++%3===1){const c=k%2?'#e48aa6':'#5f8fc0',m=(x1+x2)/2+(k%2?30:-30)*a;s+=`<circle cx="${m}" cy="${y}" r="15" fill="${c}" opacity=".2"/><circle cx="${m}" cy="${y}" r="6" fill="${c}"/>`}}
+  for(let y=4;y<=396;y+=8){const a=Math.sin(y/42),f=Math.cos(y/42)>0;
+   s+=`<rect x="${150+88*a-5}" y="${y-5}" width="10" height="10" rx="2.5" fill="${f?'#6f8fae':'#b9c9d8'}" transform="rotate(${y*3} ${150+88*a} ${y})"/>`;
+   s+=`<rect x="${150-88*a-5}" y="${y-5}" width="10" height="10" rx="2.5" fill="${f?'#b9c9d8':'#6f8fae'}" transform="rotate(${-y*3} ${150-88*a} ${y})"/>`}
+  return s},
+ /* 11.000+ molecules: a contact sheet of single stretched molecules, each tile one molecule */
+ molecules(){const r=rng(5+uid++);let s=`<rect width="300" height="400" fill="#f3f0e8"/>`;
+  for(let row=0;row<8;row++)for(let col=0;col<5;col++){const x=8+col*58,y=8+row*49,bg=['#e3eaf0','#dfe8ec','#e6ebe2','#ece6e4'][(row+col*3)%4];
+   s+=`<rect x="${x}" y="${y}" width="52" height="43" rx="6" fill="${bg}"/>`;
+   const yy=y+21+(r()-.5)*8,x0=x+6+r()*8,x1=x+38+r()*8;s+=`<path d="M${x0} ${yy} Q${x+26} ${yy+(r()-.5)*10} ${x1} ${yy}" stroke="#ffffff" stroke-width="2" fill="none"/>`;
+   const d=1+Math.floor(r()*3);for(let i=0;i<d;i++){const px=x0+r()*(x1-x0),c=r()<.5?'#e48aa6':'#5f8fc0';s+=`<circle cx="${px}" cy="${yy}" r="6" fill="${c}" opacity=".2"/><circle cx="${px}" cy="${yy}" r="2.6" fill="${c}"/>`}}
+  return s},
+ /* PFAS: water above a mosaic membrane, PFAS molecules (head + fluorinated tail) stopped, clean water below */
+ pfas(){const g='g'+(++uid),h='h'+uid,r=rng(13+uid);let s=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9fba"/><stop offset="1" stop-color="#a9c0d3"/></linearGradient><linearGradient id="${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3ecf1"/><stop offset="1" stop-color="#f4f2ed"/></linearGradient></defs><rect width="300" height="230" fill="url(#${g})"/><rect y="230" width="300" height="170" fill="url(#${h})"/>`;
+  const mol=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0 l6 -5 l6 5 l6 -5 l6 5 l6 -5" stroke="#f7d6df" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-4" cy="0" r="5" fill="#e48aa6"/></g>`;
+  for(let i=0;i<22;i++)s+=mol(15+r()*260,30+r()*170,r()*360);
+  for(let x=0;x<300;x+=15)s+=`<rect x="${x+1}" y="${222+(x/15%2)*3}" width="13" height="13" rx="3" fill="${['#5f7a5c','#8fa58a','#4f6b4f'][x/15%3]}"/>`;
+  for(let i=0;i<5;i++){const x=40+i*55,y=280+r()*80;s+=`<path d="M${x} ${y-12} q8 12 0 18 q-8 -6 0 -18Z" fill="#8fa9c2" opacity=".7"/>`}
+  s+=mol(215,350,20);return s},
+ /* Waterleau: packed adsorption column, granules as mosaic, water dripping through */
+ column(){const r=rng(19+uid++);let s=`<rect width="300" height="400" fill="#efece5"/><rect x="95" y="60" width="110" height="290" rx="22" fill="#ffffff" fill-opacity=".55" stroke="#9fb3c8" stroke-width="3"/>`;
+  for(let i=0;i<150;i++){const x=105+r()*90,y=120+r()*215;s+=`<circle cx="${x}" cy="${y}" r="${4+r()*4}" fill="${['#4f6b4f','#5f7a5c','#3f4f45','#8fa58a','#6f8fae'][i%5]}"/>`}
+  s+=`<rect x="100" y="70" width="100" height="44" rx="14" fill="#a9c0d6" opacity=".6"/>`;
+  for(const [x,y] of [[150,20],[130,36],[170,44]])s+=`<path d="M${x} ${y-10} q8 11 0 16 q-8 -5 0 -16Z" fill="#6f8fae"/>`;
+  s+=`<rect x="140" y="350" width="20" height="20" fill="#9fb3c8"/><path d="M150 372 q9 12 0 18 q-9 -6 0 -18Z" fill="#cfe1f0" stroke="#8fa9c2"/>`;
+  return s},
+ /* line drawing: an Erlenmeyer flask with the little flower growing out of it */
+ flask(){return `<rect width="300" height="400" fill="#f2efe9"/><path d="M125 175 V250 L75 345 Q70 360 85 360 H215 Q230 360 225 345 L175 250 V175" fill="#dbe6ee" fill-opacity=".6"/><path d="M98 305 H202 L220 345 Q224 358 212 358 H88 Q76 358 80 345Z" fill="#a9c0d6" opacity=".55"/><g fill="none" stroke="#1c1c1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M125 175 V250 L75 345 Q70 360 85 360 H215 Q230 360 225 345 L175 250 V175 M118 175 H182"/><path d="M150 130 C130 105 120 75 145 68 C162 63 166 92 150 130 C175 108 200 102 202 122 C204 144 172 140 150 130 C165 150 168 172 150 172 C130 173 133 150 150 130 C125 142 102 140 102 122 C102 102 130 106 150 130"/><path d="M150 135 C149 180 156 230 148 300 M151 240 C166 228 182 232 186 240 C172 250 158 248 151 240"/></g><circle cx="150" cy="130" r="5" fill="#e7b7c2"/>`},
+ /* KU Leuven: arched window */
+ arch(){const g='g'+(++uid);return grad(g,'#a9c0d6','#e9eef2',1)+`<rect width="300" height="400" fill="#e7e2d8"/><path d="M70 380 V150 A80 80 0 0 1 230 150 V380 Z" fill="url(#${g})"/><path d="M150 72 V380 M70 220 H230 M70 300 H230" stroke="#f6f3ee" stroke-width="6"/><path d="M70 380 V150 A80 80 0 0 1 230 150 V380" stroke="#f6f3ee" stroke-width="10" fill="none"/><rect x="40" y="372" width="220" height="28" fill="#cfc6b6"/><path d="M248 372 V300 M248 330 l-14 -14 M248 316 l12 -12" stroke="#5f7a5c" stroke-width="3" fill="none"/><circle cx="234" cy="316" r="7" fill="#e7b7c2"/><circle cx="260" cy="304" r="6" fill="#f3c7b1"/>`},
+ /* water-energy-food nexus: three overlapping circles */
+ nexus(){return `<rect width="300" height="400" fill="#f1ede6"/><g style="mix-blend-mode:multiply" opacity=".85"><circle cx="150" cy="150" r="78" fill="#a9c0d6"/><circle cx="105" cy="230" r="78" fill="#f3c7b1"/><circle cx="195" cy="230" r="78" fill="#b9cbb0"/></g><path d="M150 108 q16 22 0 34 q-16 -12 0 -34Z" fill="#5f8fc0"/><circle cx="88" cy="248" r="12" fill="#f39b6d"/><path d="M88 222 V230 M88 266 V274 M62 248 H70 M106 248 H114 M70 230 l6 6 M106 266 l-6 -6 M106 230 l-6 6 M70 266 l6 -6" stroke="#f39b6d" stroke-width="3" stroke-linecap="round"/><path d="M212 280 V218" stroke="#4f6b4f" stroke-width="3"/>${[0,1,2,3].map(i=>`<ellipse cx="${205}" cy="${228+i*12}" rx="8" ry="4" fill="#5f7a5c" transform="rotate(-35 205 ${228+i*12})"/><ellipse cx="${219}" cy="${222+i*12}" rx="8" ry="4" fill="#5f7a5c" transform="rotate(35 219 ${222+i*12})"/>`).join('')}`},
+ /* Imeco: a globe with routes Buenos Aires – USA – Europe (trade and congresses) */
+ globe(){const g='g'+(++uid);return grad(g,'#9fb1c8','#e8dfe8',1)+`<rect width="300" height="400" fill="url(#${g})"/><circle cx="150" cy="200" r="110" fill="#eef2f5"/><g fill="none" stroke="#c9d5df" stroke-width="2"><ellipse cx="150" cy="200" rx="45" ry="110"/><ellipse cx="150" cy="200" rx="90" ry="110"/><path d="M40 200 H260 M55 145 H245 M55 255 H245"/></g><path d="M95 120 q25 -15 45 5 q-5 25 -30 30 q-20 -10 -15 -35Z M120 210 q20 -5 30 20 q-5 40 -20 55 q-15 -30 -10 -75Z M175 105 q25 -8 45 10 q-10 30 -35 25 q-15 -15 -10 -35Z M185 160 q25 0 30 25 q-10 30 -30 20 q-10 -25 0 -45Z" fill="#b9cbb0"/><g fill="none" stroke="#e48aa6" stroke-width="2.5" stroke-dasharray="5 6"><path d="M138 268 Q90 190 112 135"/><path d="M138 268 Q230 230 200 118"/><path d="M112 135 Q155 85 200 118"/></g><circle cx="138" cy="268" r="7" fill="#e48aa6"/><circle cx="112" cy="135" r="6" fill="#5f8fc0"/><circle cx="200" cy="118" r="6" fill="#5f8fc0"/>`},
+ /* job-search agent: listings scored, the best one marked with a sparkle */
+ agent(){let s=`<rect width="300" height="400" fill="#e9ede4"/>`;
+  const card=(y,a,v,c)=>`<g transform="rotate(${a} 150 ${y+40})"><rect x="45" y="${y}" width="210" height="82" rx="14" fill="#fbfaf7"/><rect x="62" y="${y+18}" width="110" height="9" rx="4.5" fill="#cfcac0"/><rect x="62" y="${y+34}" width="76" height="7" rx="3.5" fill="#e3dfd6"/><rect x="62" y="${y+56}" width="150" height="9" rx="4.5" fill="#ece8e0"/><rect x="62" y="${y+56}" width="${1.5*v}" height="9" rx="4.5" fill="${c}"/><text x="238" y="${y+30}" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="18" font-weight="600" fill="${c}">${v}</text></g>`;
+  s+=card(250,4,48,'#b5b0a6')+card(160,-3,71,'#8fa9c2')+card(70,2,92,'#e48aa6');
+  s+=`<path d="M250 52 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6Z" fill="#f3a27a"/><path d="M60 360 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4Z" fill="#5f7a5c" opacity=".6"/>`;return s},
+ /* business & community: a network whose nodes are mosaic flowers */
+ network(){const r=rng(23+uid++),pts=[[150,200,1],[70,90],[230,80],[60,300],[240,310],[150,350],[150,60],[50,195],[255,195]];let s=`<rect width="300" height="400" fill="#f3f0e8"/>`;
+  for(let i=1;i<pts.length;i++)s+=`<line x1="150" y1="200" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="#cfc8bb" stroke-width="2"/>`;
+  for(let i=1;i<pts.length;i++){const j=i%(pts.length-1)+1;s+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="#e3ddd1" stroke-width="1.5"/>`}
+  pts.forEach(([x,y,big],i)=>{const n=big?16:9,R=big?30:17,col=['#e7b7c2','#8fa9c2','#b9cbb0','#f3c7b1'][i%4];
+   for(let k=0;k<n;k++){const a=k/n*6.283;s+=`<circle cx="${x+Math.cos(a)*R*.62}" cy="${y+Math.sin(a)*R*.62}" r="${R*.3}" fill="${col}"/>`}
+   s+=`<circle cx="${x}" cy="${y}" r="${R*.32}" fill="${big?'#e48aa6':'#5f7a5c'}"/>`});
+  return s},
+ /* robotics: lab automation arm holding a sample tube over a mosaic well plate */
+ robot(){const g='g'+(++uid);let s=grad(g,'#c3cde0','#efece5',1)+`<rect width="300" height="400" fill="url(#${g})"/>`;
+  s+=`<ellipse cx="150" cy="372" rx="120" ry="14" fill="#1c1c1a" opacity=".07"/>`;
+  /* well plate */
+  s+=`<rect x="150" y="318" width="132" height="54" rx="8" fill="#fbfaf7"/><rect x="150" y="364" width="132" height="8" rx="3" fill="#ddd7cb"/>`;
+  const cols=['#e48aa6','#8fa9c2','#b9cbb0','#f3c7b1','#e7b7c2','#6f8fae'];
+  for(let r=0;r<3;r++)for(let c=0;c<7;c++)s+=`<circle cx="${162+c*18}" cy="${331+r*14}" r="5.5" fill="${cols[(r*7+c*3)%6]}" opacity="${.55+((r+c)%3)*.2}"/>`;
+  /* base */
+  s+=`<rect x="40" y="338" width="96" height="34" rx="10" fill="#dcd6cb"/><rect x="40" y="334" width="96" height="30" rx="10" fill="#fbfaf7"/><rect x="62" y="312" width="52" height="28" rx="8" fill="#8fa9c2"/>`;
+  /* arm: shadow pass then light pass */
+  const seg=(x1,y1,x2,y2,w)=>`<line x1="${x1+3}" y1="${y1+3}" x2="${x2+3}" y2="${y2+3}" stroke="#cfc8bb" stroke-width="${w}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fbfaf7" stroke-width="${w-4}" stroke-linecap="round"/><line x1="${x1-w/5}" y1="${y1}" x2="${x2-w/5}" y2="${y2}" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`;
+  s+=seg(88,312,70,190,34)+seg(70,190,190,128,28)+seg(190,128,216,168,20);
+  s+=`<circle cx="88" cy="312" r="17" fill="#5f7a5c"/><circle cx="88" cy="312" r="6" fill="#b9cbb0"/>`;
+  s+=`<circle cx="70" cy="190" r="15" fill="#8fa9c2"/><circle cx="70" cy="190" r="5" fill="#dfe8ed"/>`;
+  s+=`<circle cx="190" cy="128" r="12" fill="#e48aa6"/><circle cx="190" cy="128" r="4" fill="#f6dbe3"/>`;
+  /* gripper + tube */
+  s+=`<rect x="204" y="166" width="26" height="12" rx="4" fill="#5f7a5c"/><rect x="203" y="176" width="6" height="22" rx="3" fill="#5f7a5c"/><rect x="225" y="176" width="6" height="22" rx="3" fill="#5f7a5c"/>`;
+  s+=`<rect x="210" y="174" width="14" height="78" rx="7" fill="#ffffff" fill-opacity=".75" stroke="#9fb3c8" stroke-width="2"/><rect x="212" y="214" width="10" height="36" rx="5" fill="#e48aa6" opacity=".8"/>`;
+  s+=`<path d="M217 266 q7 10 0 15 q-7 -5 0 -15Z" fill="#e48aa6"/><path d="M217 290 q5 7 0 11 q-5 -4 0 -11Z" fill="#e48aa6" opacity=".6"/>`;
+  /* a little sparkle */
+  s+=`<path d="M252 70 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5Z" fill="#f3a27a"/><path d="M40 96 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3Z" fill="#fbfaf7"/>`;
+  return s},
+ /* what's next: dusk */
+ dusk(){const g='g'+(++uid);return grad(g,'#b5b1d6','#f5c6ae',1)+`<rect width="300" height="400" fill="url(#${g})"/><circle cx="150" cy="250" r="34" fill="#ff9d6c"/><rect y="262" width="300" height="138" fill="#9e9cc4" opacity=".85"/><path d="M0 290 H300 M30 315 H270 M70 340 H230" stroke="#f9d3c0" stroke-width="2" opacity=".7"/>`}
+};
+const svg=(k,ar='xMidYMid slice')=>`<svg viewBox="0 0 300 400" preserveAspectRatio="${ar}" aria-hidden="true">${S[k]()}</svg>`;
+
+/* language */
+let lang='en';
+try{const s=localStorage.getItem('gp-lang');if(s==='es'||s==='en')lang=s}catch(e){}
+const tr=o=>o&&typeof o==='object'&&!Array.isArray(o)&&'en' in o?o[lang]:o;
+const T={
+ n1:{en:'About',es:'Sobre mí'},n2:{en:'Experience',es:'Trayectoria'},n3:{en:'Science + AI',es:'Ciencia + IA'},n4:{en:'Skills',es:'Competencias'},n5:{en:'Contact',es:'Contacto'},
+ kick:{en:'Bionanotechnology<svg class="wv" viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5 C5 0 9 0 12 5 S19 10 22 5 S27 0 29 5" fill="none" stroke="#e48aa6" stroke-width="1.8" stroke-linecap="round"/></svg>AI &amp; Robotics<svg class="wv" viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5 C5 0 9 0 12 5 S19 10 22 5 S27 0 29 5" fill="none" stroke="#8fa9c2" stroke-width="1.8" stroke-linecap="round"/></svg>Business',es:'Bionanotecnología<svg class="wv" viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5 C5 0 9 0 12 5 S19 10 22 5 S27 0 29 5" fill="none" stroke="#e48aa6" stroke-width="1.8" stroke-linecap="round"/></svg>IA y Robótica<svg class="wv" viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5 C5 0 9 0 12 5 S19 10 22 5 S27 0 29 5" fill="none" stroke="#8fa9c2" stroke-width="1.8" stroke-linecap="round"/></svg>Negocios'},
+ clear:{en:'Nanotechnologist and chemist with hands-on experience in lab R&amp;D, water treatment and AI automation.',es:'Nanotecnóloga y química con experiencia en I+D de laboratorio, tratamiento de aguas y automatización con IA.'},
+ cta:{en:'Get in touch',es:'Escribime'},
+ quote:{en:'“She is a <mark>scientist</mark>.” And a little bit of everything else.',es:'“She is a <mark>scientist</mark>.” Y también un poco de todo lo demás.'},
+ p1:{en:'I’m a nanotechnologist with a master’s in Chemistry from KU Leuven, graduated <strong>Cum Laude</strong>. I’ve labelled DNA one molecule at a time, tested how to get PFAS out of water and, since 2022, worked in foreign trade and marketing for a medical device company.',es:'Soy nanotecnóloga, con un máster en Química en KU Leuven, graduada <strong>Cum Laude</strong>. Marqué ADN molécula por molécula, evalué cómo sacar PFAS del agua y, desde 2022, trabajo en comercio exterior y marketing de dispositivos médicos.'},
+ p2:{en:'Along the way I learned to automate with AI (n8n, OpenAI, Claude, Python), and today those tools run every week in a real company.',es:'En el medio aprendí a automatizar con IA (n8n, OpenAI, Claude, Python) y hoy esas herramientas corren todas las semanas en una empresa real.'},
+ f1:{en:'<b>Open to relocation</b>anywhere in the world',es:'<b>Disponible para mudarme</b>a cualquier país'},
+ f2:{en:'<b>EU citizen</b>no visa needed in the EU',es:'<b>Ciudadana europea</b>sin visa en la UE'},
+ f3:{en:'<b>Three languages</b>Spanish, English C1, Italian A2',es:'<b>Tres idiomas</b>español, inglés C1, italiano A2'},
+ f4:{en:'<b>Looking for</b>roles where science, tech and business meet',es:'<b>Busco</b>roles donde la ciencia se cruza con la tecnología y los negocios'},
+ bh:{en:'My board',es:'Mi tablero'},
+ bp:{en:'Three threads that cross: science, water and industry, and AI applied to business.',es:'Tres hilos que se cruzan: la ciencia, el agua y la industria, y la IA aplicada al negocio.'},
+ ih:{en:'Science <i>+</i> AI',es:'Ciencia <i>+</i> IA'},
+ ip:{en:'I don’t just use artificial intelligence: I build workflows that run on their own and keep them running in a real business. Here are three I designed and built end to end.',es:'No solo uso inteligencia artificial: armo flujos que trabajan solos y los dejo andando en un negocio real. Estos son tres que diseñé y construí de punta a punta.'},
+ sh:{en:'What I can do',es:'Lo que sé hacer'},
+ sp:{en:'Every piece of this mosaic is something I’ve used in real work. Hover to pause it.',es:'Cada pieza de este mosaico es algo que usé en trabajo real. Pasá el mouse para frenarlo.'},
+ giant:{en:'Science',es:'Ciencia'},
+ ch:{en:'Shall we talk about <i>what’s next</i>?',es:'¿Hablamos de lo <i>que viene</i>?'},
+ base:{en:'<span>Location</span><span>Open to relocation · EU citizen</span>',es:'<span>Ubicación</span><span>Disponible para mudarme · ciudadana europea</span>'},
+ copy:{en:'Copy',es:'Copiar'},copied:{en:'Copied!',es:'¡Copiado!'},
+ fine:{en:'Illustrations hand-drawn in code, inspired by my work. © 2026 Giuliana Pitronaci',es:'Ilustraciones hechas a mano en código, inspiradas en mi trabajo. © 2026 Giuliana Pitronaci'}
+};
+
+/* rotating line */
+const lines={
+ en:[[['From'],['the'],['lab'],['#dna'],['to','m'],['water'],['#pfas'],['and','m'],['to'],['AI'],['#agent']],
+     [['Molecule'],['by'],['molecule,'],['#molecules'],['decision','m'],['by','m'],['decision'],['#dusk']],
+     [['Science'],['#flask'],['with','m'],['tools','m'],['that'],['run'],['on'],['their'],['own'],['#network']]],
+ es:[[['Del'],['laboratorio'],['#dna'],['al','m'],['agua'],['#pfas'],['y','m'],['a'],['la'],['IA'],['#agent']],
+     [['Molécula'],['por'],['molécula,'],['#molecules'],['decisión','m'],['por','m'],['decisión'],['#dusk']],
+     [['Ciencia'],['#flask'],['con','m'],['herramientas','m'],['que'],['corren'],['solas'],['#network']]]
+};
+const rot=document.getElementById('rot');let li=0;
+const renderRot=()=>{rot.innerHTML=lines[lang].map(l=>`<p>${l.map(([w,m],i)=>w[0]==='#'?`<span class="w" style="transition-delay:${i*60}ms"><span class="chip">${svg(w.slice(1))}</span></span>`:`<span class="w${m?' mute':''}" style="transition-delay:${i*60}ms">${w}</span>`).join('')}</p>`).join('');
+ li=0;requestAnimationFrame(()=>rot.children[0].classList.add('on'));};
+if(!reduce)setInterval(()=>{const ps=rot.children;ps[li].classList.remove('on');li=(li+1)%ps.length;ps[li].classList.add('on')},3800);
+
+/* card fan */
+const cards=[['dna',{en:'Thesis: two-colour DNA labelling',es:'Tesis: ADN marcado en dos colores'}],['pfas',{en:'PFAS: 97% retained by nanofiltration',es:'PFAS: 97% retenido por nanofiltración'}],['molecules',{en:'Databases of 11,000+ molecules',es:'Bases de 11.000+ moléculas'}],['arch',{en:'KU Leuven, Cum Laude',es:'KU Leuven, Cum Laude'}],['flask',{en:'Science, with care',es:'Ciencia con cuidado'}],['globe',{en:'Foreign trade and congresses',es:'Comercio exterior y congresos'}],['robot',{en:'Lab automation & robotics',es:'Automatización y robótica de laboratorio'}],['agent',{en:'AI automation',es:'Automatización con IA'}],['dusk',{en:'What comes next',es:'Lo que viene'}]];
+const fan=document.getElementById('fan');
+fan.innerHTML=cards.map(([k],i)=>`<a class="fc" href="#tablero" style="z-index:${10-Math.round(Math.abs(i-(cards.length-1)/2))}">${svg(k)}<span></span></a>`).join('');
+const fcs=[...fan.children],n=fcs.length;
+const renderFan=()=>{fcs.forEach((c,i)=>{c.lastElementChild.textContent=tr(cards[i][1]);c.setAttribute('aria-label',tr(cards[i][1]))})};
+let mx=0,cur=0,t0=performance.now(),hov=-1;
+fan.parentElement.addEventListener('pointermove',e=>{const r=fan.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;});
+fan.parentElement.addEventListener('pointerleave',()=>{mx=0});
+fcs.forEach((c,i)=>{c.addEventListener('pointerenter',()=>hov=i);c.addEventListener('pointerleave',()=>hov=-1)});
+const ease=x=>1-Math.pow(1-x,3);
+const place=now=>{
+ const W=fan.clientWidth,cw=fcs[0].offsetWidth,spread=Math.min(cw*.82,(W-cw)/(n-1)*.95);
+ cur+=(mx-cur)*.06;
+ const p=reduce?1:ease(Math.min(1,(now-t0)/1400)),bob=reduce?0:now/1000;
+ fcs.forEach((c,i)=>{const o=i-(n-1)/2;
+  const ang=(o*9+cur*6)*p,x=(o*spread+cur*14)*p,y=(Math.abs(o)**1.6*7-24)*p+(1-p)*260+Math.sin(bob*1.2+i)*4+(hov===i?-34:0);
+  c.style.transform=`translate(${x}px,${y}px) rotate(${ang}deg)`;});
+ if(!reduce)requestAnimationFrame(place);
+};
+requestAnimationFrame(place);
+if(reduce)new ResizeObserver(()=>place(performance.now())).observe(fan);
+
+/* mosaic rings + skills */
+const groups=[
+ {n:{en:'Lab',es:'Laboratorio'},c:'#e48aa6',l:{en:['Enzymatic reactions','Restriction assays','Gel electrophoresis','DNA purification','TIRF microscopy','UV/VIS','Batch adsorption tests','Click chemistry (SPAAC)'],es:['Reacciones enzimáticas','Ensayos de restricción','Electroforesis en gel','Purificación de ADN','Microscopía TIRF','UV/VIS','Adsorción en tandas','Química click (SPAAC)']}},
+ {n:{en:'Data & AI',es:'Datos e IA'},c:'#8fa9c2',l:['Python','MATLAB','FIJI / ImageJ','n8n','OpenAI API','Claude','Apify','Lovable']},
+ {n:{en:'Business',es:'Negocio'},c:'#5f7a5c',l:{en:['OPEX modelling','Foreign trade','Marketing and social media','Medical congresses','Mergers & acquisitions (Bocconi)','Entrepreneurship (KICK)'],es:['Modelado de OPEX','Comercio exterior','Marketing y redes','Congresos médicos','Fusiones y adquisiciones (Bocconi)','Emprendedurismo (KICK)']}},
+ {n:{en:'Languages',es:'Idiomas'},c:'#f3a27a',l:{en:['Spanish, native','English C1 (IELTS 7.0)','Italian A2'],es:['Español, nativo','Inglés C1 (IELTS 7.0)','Italiano A2']}}
+];
+const renderSkills=()=>{document.getElementById('skills').innerHTML=groups.map(g=>`<div><h3><i style="--c:${g.c}"></i>${tr(g.n)}</h3><ul>${tr(g.l).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')};
+const rings=document.getElementById('rings');
+const kinds=['dna','pfas','molecules','robot','arch','flask','globe','agent','network','nexus','column'];
+const build=()=>{const H=rings.clientHeight,W=rings.clientWidth,R=Math.min(H,W)/2-20;
+ const defs=[[.28,8,46,'70s','reverse'],[.55,14,42,'95s','normal'],[.82,20,38,'120s','reverse']];
+ rings.innerHTML=defs.map(([f,cnt,z,d,dir],ri)=>`<div class="ring" style="--d:${d};--dir:${dir}">${Array.from({length:cnt},(_,i)=>{const a=i/cnt*360,zz=Math.round(z*(R<200?.75:1));
+  return `<div class="tile" style="--z:${zz}px;transform:rotate(${a}deg) translate(${(R*f).toFixed(0)}px) rotate(${-a+(i*37%30-15)}deg)">${svg(kinds[(i+ri*3)%kinds.length])}</div>`}).join('')}</div>`).join('');};
+build();let rw=rings.clientWidth;new ResizeObserver(()=>{if(Math.abs(rings.clientWidth-rw)>40){rw=rings.clientWidth;build();}}).observe(rings);
+
+/* photos: fill in paths (e.g. 'fotos/lab.jpg') and the illustration is swapped for the photo */
+const PHOTOS={lab:'',congreso:'',leuven:'',retrato:''};
+const pic=(k,photo)=>PHOTOS[photo]?`<img src="${PHOTOS[photo]}" alt="" loading="lazy">`:svg(k);
+const code='<a href="https://github.com/giulianapitronaci-sudo/ai-job-search-agent">';
+
+/* board: three threads (illustrations drawn once, text swapped per language) */
+const cols=[
+ {n:{en:'Science',es:'Ciencia'},c:'#e48aa6',sub:{en:'Looking at DNA one molecule at a time.',es:'Mirar el ADN molécula por molécula.'},pins:[
+  {t:'exp',k:'dna',photo:'lab',ar:'4/3',org:'Hofkens Lab, KU Leuven',w:'2025 – 2026',h:{en:'Two colours on a single DNA molecule',es:'Dos colores sobre una sola molécula de ADN'},li:{en:['First proof of concept of dual labelling of methylated and unmethylated sites on the same human genomic DNA molecule, using a two-enzyme labelling approach.','Screened 10+ synthetic SAM analogues from 5 chemical classes: 6 of 7 in the best class fully active at ≤1.25 µM.','All the experimental work: labelling, purification, DNA stretching, TIRF imaging (Nikon Ti2) and image analysis in FIJI.'],es:['Primera prueba de concepto de marcación dual de sitios metilados y no metilados sobre la misma molécula de ADN genómico humano, con un método de marcación con dos enzimas.','Más de 10 análogos sintéticos de SAM de 5 clases: 6 de 7 de la mejor clase, activos a ≤1,25 µM.','Todo el trabajo experimental: marcación, purificación, estiramiento, imagen TIRF (Nikon Ti2) y análisis en FIJI.']}},
+  {t:'big',k:'molecules',b:{en:'11,000+',es:'11.000+'},s:{en:'single molecules in my thesis databases',es:'moléculas individuales en mis bases de datos de tesis'},dark:1},
+  {t:'exp',k:'arch',photo:'leuven',ar:'3/2',org:{en:'Education',es:'Formación'},w:'2020 – 2026',h:{en:'From Buenos Aires to Leuven',es:'De Buenos Aires a Lovaina'},li:{en:['M.Sc. in Chemistry, KU Leuven (2024 – 2026), Cum Laude.','B.Sc. in Nanotechnology, CAECE University (2020 – 2023), GPA 8.85/10 and Santander Academic Merit Scholarship.'],es:['M.Sc. en Química, KU Leuven (2024 – 2026), Cum Laude.','Lic. en Nanotecnología, CAECE (2020 – 2023), promedio 8,85/10 y Beca Santander al Mérito Académico.']}}
+ ]},
+ {n:{en:'Water, climate & industry',es:'Agua, clima e industria'},c:'#8fa9c2',sub:{en:'Turning lab tests into a decision with costs.',es:'Convertir ensayos en una decisión con costos.'},pins:[
+  {t:'big',k:'pfas',b:'97%',s:{en:'of PFAS retained by nanofiltration in contaminated groundwater',es:'de los PFAS retenidos por nanofiltración en agua subterránea contaminada'},dark:1},
+  {t:'exp',k:'column',ar:'1/1',org:{en:'Waterleau · Leuven',es:'Waterleau · Lovaina'},w:'Feb – Jun 2025',h:{en:'Which route best cleans PFAS from water',es:'Qué ruta conviene para limpiar agua con PFAS'},li:{en:['Tested 4 lab-scale routes: nanofiltration, foam fractionation, UV/H₂O₂ oxidation and direct adsorption.','Ranked 5 sorbents through ~40 batch adsorption tests, Langmuir isotherms and breakthrough curves at 4 flow rates.','Recommended NF + oxidation + activated carbon at under €3/m³ for a 100 m³/h plant, versus €2.4–22/m³ for sorbent routes.'],es:['Evalué 4 rutas a escala de laboratorio: nanofiltración, fraccionamiento por espuma, UV/H₂O₂ y adsorción.','Ranqueé 5 sorbentes con unas 40 pruebas en tandas, isotermas de Langmuir y curvas de ruptura a 4 caudales.','Recomendé NF + oxidación + carbón activado a menos de 3 €/m³ para 100 m³/h, frente a 2,4–22 €/m³ con sorbentes.']}},
+  {t:'quote',h:{en:'Measure carefully, compare options <mark>with numbers</mark> and automate what repeats.',es:'Medir bien, comparar opciones <mark>con números</mark> y automatizar lo que se repite.'}},
+  {t:'exp',k:'nexus',ar:'16/9',org:'Penn State · EW4F',w:{en:'Remote',es:'Remoto'},h:{en:'Water, energy and food, as a team',es:'Agua, energía y alimentos en equipo'},li:{en:['Coordinated an international, multidisciplinary team on the water-energy-food nexus and presented our proposals to an international panel.'],es:['Coordiné un equipo internacional multidisciplinario sobre el nexo agua-energía-alimentos y presenté las propuestas ante un panel evaluador.']}}
+ ]},
+ {n:{en:'AI & business',es:'IA y negocio'},c:'#5f7a5c',sub:{en:'I can talk to scientists and to clients.',es:'Sé hablar con científicos y con clientes.'},pins:[
+  {t:'exp',k:'globe',photo:'congreso',ar:'16/10',org:'Imeco S.A. · Buenos Aires',w:{en:'2022 – present',es:'2022 – hoy'},h:{en:'Foreign trade, marketing and automation',es:'Comercio exterior, marketing y automatización'},li:{en:['Represented the company at AAOS 2023 and 2024 and AAOT 2026, working with surgeons and distributors.','Prepared the presentations management uses with international clients.','Automated campaigns and social media with n8n, OpenAI and Claude (see Science + AI).'],es:['Representé a la empresa en AAOS 2023 y 2024 y AAOT 2026, con cirujanos y distribuidores.','Preparé las presentaciones que la dirección usa con clientes internacionales.','Automaticé campañas y redes con n8n, OpenAI y Claude (ver Ciencia + IA).']}},
+  {t:'note',s:'today’s reminder',p:{en:'EU citizen, no visa needed. Ready to move wherever the challenge is.',es:'Ciudadana europea, sin visa. Lista para mudarme a donde esté el desafío.'}},
+  {t:'exp',k:'agent',ar:'4/3',org:{en:'Personal project',es:'Proyecto propio'},w:'2026',h:{en:'An AI agent that job-hunts with me',es:'Un agente de IA que busca trabajo conmigo'},li:{en:[`Every weekday it filters and scores job listings against a written rubric. ${code}See the code</a>`],es:[`Cada día hábil filtra y puntúa avisos contra una rúbrica escrita. ${code}Ver el código</a>`]}},
+  {t:'exp',k:'network',ar:'16/9',org:{en:'Business & community',es:'Negocio y comunidad'},w:{en:'2024 – present',es:'2024 – hoy'},h:{en:'From the lab to the business table',es:'Del laboratorio a la mesa de negocios'},li:{en:['Mergers & Acquisitions, SDA Bocconi Business Summer School (Milan, 2025).','Entrepreneurship Certificate, KICK Academy, KU Leuven.','Co-founder and communications lead, Latin American Student Society, KU Leuven.'],es:['Fusiones y Adquisiciones, SDA Bocconi Business Summer School (Milán, 2025).','Certificado en Emprendedurismo, KICK Academy, KU Leuven.','Cofundadora y responsable de comunicación de la Latin American Student Society, KU Leuven.']}}
+ ]}
+];
+const pinHTML=(p,ci,pi)=>{const id=`p${ci}-${pi}`;
+ if(p.t==='quote')return `<article class="pin quote"><p data-p="${id}"></p></article>`;
+ if(p.t==='note')return `<article class="pin note"><div class="note-in"><small>${p.s}</small><p data-p="${id}"></p></div></article>`;
+ if(p.t==='big')return `<article class="pin big"><div class="img">${svg(p.k)}</div><div class="over" style="${p.dark?'color:#1c1c1a;background:linear-gradient(transparent,rgba(243,240,232,.95) 40%)':'background:linear-gradient(transparent,rgba(60,80,100,.55))'}" data-p="${id}"></div></article>`;
+ return `<article class="pin"><div class="img" style="--ar:${p.ar}">${pic(p.k,p.photo)}</div><div class="tx" data-p="${id}"></div></article>`;};
+document.getElementById('board').innerHTML=cols.map((c,ci)=>`<div class="col"><div class="col-hd" data-c="${ci}"></div>${c.pins.map((p,pi)=>pinHTML(p,ci,pi)).join('')}</div>`).join('');
+const renderBoard=()=>{cols.forEach((c,ci)=>{
+ document.querySelector(`[data-c="${ci}"]`).innerHTML=`<h3><i style="--c:${c.c}"></i>${tr(c.n)}</h3><p>${tr(c.sub)}</p>`;
+ c.pins.forEach((p,pi)=>{const el=document.querySelector(`[data-p="p${ci}-${pi}"]`);
+  if(p.t==='quote')el.innerHTML=tr(p.h);
+  else if(p.t==='note')el.innerHTML=tr(p.p);
+  else if(p.t==='big')el.innerHTML=`<b>${tr(p.b)}</b>${tr(p.s)}`;
+  else el.innerHTML=`<div class="meta"><span>${tr(p.org)}</span><span>${tr(p.w)}</span></div><h3>${tr(p.h)}</h3><ul>${tr(p.li).map(x=>`<li>${x}</li>`).join('')}</ul>`;});});};
+
+/* AI flows */
+const flows=[
+ {h:{en:'Email campaigns that build themselves',es:'Campañas de mail que se arman solas'},w:'Imeco · n8n + OpenAI',o:{en:'Up to 1,000 contacts per run, every week.',es:'Hasta 1.000 contactos por corrida, todas las semanas.'},c:'#5f7a5c',s:{en:[['Contacts','client base'],['Dedupe','no repeats'],['Segment','by client type'],['OpenAI','writes each email'],['Send','personalised']],es:[['Contactos','base de clientes'],['Deduplica','sin repetidos'],['Segmenta','por tipo de cliente'],['OpenAI','escribe cada mail'],['Envío','personalizado']]}},
+ {h:{en:'Social media in the brand’s voice',es:'Redes con la voz de la marca'},w:'Imeco · Claude',o:{en:'Instagram and LinkedIn in Spanish and English, true to the brand identity.',es:'Instagram y LinkedIn en español e inglés, con la identidad de marca.'},c:'#e48aa6',s:{en:[['Idea','post topic'],['Claude skill','brand rules'],['Post','ES + EN'],['Published','Instagram & LinkedIn']],es:[['Idea','tema del post'],['Skill de Claude','reglas de marca'],['Post','ES + EN'],['Publicado','Instagram y LinkedIn']]}},
+ {h:{en:'An agent that job-hunts with me',es:'Un agente que busca trabajo conmigo'},w:{en:'Personal project · Claude Code + Apify + Python',es:'Proyecto propio · Claude Code + Apify + Python'},o:{en:'Runs every weekday and is public on GitHub.',es:'Corre cada día hábil y es público en GitHub.'},c:'#8fa9c2',s:{en:[['Apify','collects listings'],['Python','filters'],['Claude','scores with a rubric'],['Ranking','the day’s best']],es:[['Apify','junta avisos'],['Python','filtra'],['Claude','puntúa con rúbrica'],['Ranking','los mejores del día']]}}
+];
+const renderFlows=()=>{document.getElementById('flows').innerHTML=flows.map((f,i)=>{const st=tr(f.s);return `<article class="flow"><div><div class="where">${tr(f.w)}</div><h3>${tr(f.h)}</h3><p class="out">${tr(f.o)}</p></div><div class="steps" style="--n:${st.length};--c:${f.c}"><span class="dot" style="animation-delay:-${i*1.6}s"></span>${st.map(([a,b])=>`<div class="step"><b>${a}</b>${b}</div>`).join('')}</div></article>`}).join('')};
+
+/* apply language */
+const setLang=l=>{lang=l;document.documentElement.lang=l;
+ try{localStorage.setItem('gp-lang',l)}catch(e){}
+ for(const el of document.querySelectorAll('[data-t]'))el.innerHTML=T[el.dataset.t][l];
+ for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);
+ document.getElementById('fan').setAttribute('aria-label',l==='en'?'Cards with the chapters of my story':'Tarjetas con los capítulos de mi trayectoria');
+ renderRot();renderFan();renderSkills();renderBoard();renderFlows();};
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)});
+setLang(lang);
+
+
+/* portrait draws itself when seen */
+{const pt=document.getElementById('portrait');
+ if(!reduce&&'IntersectionObserver' in window){pt.classList.add('wait');
+  const po=new IntersectionObserver(es=>{if(es[0].isIntersecting){pt.classList.remove('wait');pt.classList.add('go');po.disconnect();setTimeout(()=>pt.classList.remove('go'),4200)}},{threshold:.25});po.observe(pt.parentElement);}}
+
+/* copy email */
+{const cb=document.getElementById('copy'),addr='gpitronaci01@gmail.com';
+ cb.addEventListener('click',async()=>{let ok=false;
+  try{await navigator.clipboard.writeText(addr);ok=true}catch(e){
+   try{const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy')}catch(e2){}}
+  cb.textContent=ok?T.copied[lang]:T.copy[lang];
+  if(ok)setTimeout(()=>{cb.textContent=T.copy[lang]},1800);});}
+/* lanterns */
+const lr=rng(77);document.getElementById('lan').innerHTML=Array.from({length:16},()=>`<i class="lantern" style="left:${(lr()*96).toFixed(1)}%;top:${(lr()*85).toFixed(1)}%;--s:${(6+lr()*(lr()<.2?26:12)).toFixed(0)}px;--t:${(4+lr()*5).toFixed(1)}s;--x:${((lr()-.5)*24).toFixed(0)}px;animation-delay:-${(lr()*5).toFixed(1)}s"></i>`).join('');
+}
+</script>
+</body>
+</html>
